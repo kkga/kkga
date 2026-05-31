@@ -11,26 +11,26 @@
     "video-metadata": "node scripts/generate-video-metadata.js"
   },
   "dependencies": {
-    "@astrojs/mdx": "5.0.2",
-    "@astrojs/sitemap": "3.7.1",
-    "@lion/ui": "^0.16.1",
-    "@tailwindcss/vite": "4.2.2",
+    "@astrojs/mdx": "6.0.1",
+    "@astrojs/sitemap": "3.7.3",
+    "@lion/ui": "^0.17.0",
+    "@tailwindcss/vite": "4.3.0",
     "@vercel/analytics": "^2.0.1",
-    "astro": "6.0.7",
+    "astro": "6.4.2",
     "sharp": "^0.34.5",
-    "tailwindcss": "4.2.2"
+    "tailwindcss": "4.3.0"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.8",
-    "@typescript-eslint/parser": "^8.57.2",
-    "eslint": "^10.1.0",
-    "eslint-plugin-astro": "^1.6.0",
+    "@astrojs/check": "0.9.9",
+    "@typescript-eslint/parser": "^8.60.0",
+    "eslint": "^10.4.1",
+    "eslint-plugin-astro": "^1.7.0",
     "ffmpeg-static": "^5.3.0",
     "glob": "^13.0.6",
-    "prettier": "^3.8.1",
+    "prettier": "^3.8.3",
     "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.7.2",
-    "typescript": "^5.9.3"
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@10.20.0+sha512.cf9998222162dd85864d0a8102e7892e7ba4ceadebbf5a31f9c2fce48dfce317a9c53b9f6464d1ef9042cba2e02ae02a9f7c143a2b438cd93c91840f0192b9dd",
   "pnpm": {
