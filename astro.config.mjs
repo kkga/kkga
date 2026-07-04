@@ -36,7 +36,9 @@ function videoMetadata() {
       const src = match[1];
 
       // Find metadata by checking if any key ends with the same relative path
-      const metaEntry = Object.entries(metadata).find(([key]) => id.endsWith(key));
+      const metaEntry = Object.entries(metadata).find(([key]) =>
+        id.endsWith(key),
+      );
 
       if (metaEntry) {
         const [, dims] = metaEntry;
@@ -52,6 +54,7 @@ function videoMetadata() {
 // https://astro.build/config
 export default defineConfig({
   site: "https://kkga.me",
+  compressHTML: true,
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss(), videoMetadata()],
