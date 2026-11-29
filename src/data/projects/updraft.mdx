@@ -1,0 +1,57 @@
+---
+title: Updraft
+description: iOS app for training readiness and workout analysis.
+date: 2026-10-06
+cover: "../img/projects/updraft-cover.jpg"
+---
+
+import { Image } from "astro:assets";
+import updraft1 from "../img/projects/updraft-1.png";
+import updraft2 from "../img/projects/updraft-2.png";
+import updraft3 from "../img/projects/updraft-3.png";
+
+Most training apps are either dense dashboards that assume you already know what
+the numbers mean, or coaching platforms that want a subscription and your data.
+
+Updraft is my attempt at the middle. It turns the workouts and vitals your Apple
+Watch already records into a clear daily picture of your training: how recovered
+you are, what each ride or run did, and whether your fitness is actually
+trending up.
+
+It reads from Apple Health, so there's nothing to log by hand — no account
+required, and your health data stays on your device.
+
+<ul class="aside">
+  <li>
+    <a
+      rel="external"
+      target="_blank"
+      href="https://apps.apple.com/app/id6774185882"
+    >
+      App Store
+    </a>
+  </li>
+  <li>
+    <a rel="external" target="_blank" href="https://updraft.cc">
+      updraft.cc
+    </a>
+  </li>
+</ul>
+
+Built with SwiftUI and Swift 6. Home-screen widgets show the numbers you check
+every morning.
+
+<figure class="breakout grid gap-5">
+  <Image
+    src={updraft1}
+    alt="Updraft readiness, Form, and heart rate variability screens"
+  />
+  <Image
+    src={updraft2}
+    alt="Updraft workout route, training stimulus, and charts screens"
+  />
+  <Image
+    src={updraft3}
+    alt="Updraft goals, training rhythm, and workout history screens"
+  />
+</figure>
