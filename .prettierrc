@@ -2,6 +2,7 @@
   "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
   "tailwindStylesheet": "./src/styles/global.css",
   "proseWrap": "always",
+  "astroCompressHTML": true,
   "overrides": [
     {
       "files": "*.astro",

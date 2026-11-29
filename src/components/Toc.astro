@@ -24,20 +24,16 @@ const filteredHeadings = headings.filter((heading) => heading.depth <= 2);
         [top]
       </a>
     </li>
-    {
-      filteredHeadings.map((heading) => (
-        <li>
-          <a
-            class="flex h-[25px] items-center px-[0.5ch]"
-            href={`#${heading.slug}`}
-            data-toc-link
-            data-heading-id={heading.slug}
-          >
-            {heading.text}
-          </a>
-        </li>
-      ))
-    }
+    {filteredHeadings.map((heading) => <li>
+      <a
+        class="flex h-[25px] items-center px-[0.5ch]"
+        href={`#${heading.slug}`}
+        data-toc-link
+        data-heading-id={heading.slug}
+      >
+        {heading.text}
+      </a>
+    </li>)}
   </ul>
 </nav>
 

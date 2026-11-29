@@ -26,17 +26,15 @@ const projects = await getCollection("projects").then((projects) =>
   <ul
     class="col-[bleed] container grid list-none grid-cols-subgrid gap-5 *:md:col-span-2"
   >
-    {
-      work.map(({ id, data }) => (
-        <Card
-          href={`/work/${id}`}
-          cover={data.cover}
-          title={data.title}
-          subtitle={`${data.role} ${data.timeframe}`}
-          description={removeTrailingDot(data.longDescription) + "."}
-        />
-      ))
-    }
+    {work.map(({ id, data }) => (
+      <Card
+        href={`/work/${id}`}
+        cover={data.cover}
+        title={data.title}
+        subtitle={`${data.role} ${data.timeframe}`}
+        description={removeTrailingDot(data.longDescription) + "."}
+      />
+    ))}
   </ul>
 
   <hr />
@@ -46,18 +44,16 @@ const projects = await getCollection("projects").then((projects) =>
   <ul
     class="col-[bleed] grid list-none grid-cols-subgrid gap-5 *:md:col-span-2 *:xl:col-span-1"
   >
-    {
-      projects.map(({ id, data }) => (
-        <Card
-          href={`/projects/${id}`}
-          cover={data.cover}
-          title={data.title}
-          subtitle={new Date(data.date).toLocaleDateString("en-US", {
-            year: "numeric",
-          })}
-          description={removeTrailingDot(data.description) + "."}
-        />
-      ))
-    }
+    {projects.map(({ id, data }) => (
+      <Card
+        href={`/projects/${id}`}
+        cover={data.cover}
+        title={data.title}
+        subtitle={new Date(data.date).toLocaleDateString("en-US", {
+          year: "numeric",
+        })}
+        description={removeTrailingDot(data.description) + "."}
+      />
+    ))}
   </ul>
 </PageLayout>

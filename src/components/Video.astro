@@ -59,11 +59,9 @@ if (typeof rawSrc === "object" && rawSrc !== null) {
   class={`w-full bg-panel ${className || ""}`}
   style={{ aspectRatio: width && height ? `${width} / ${height}` : undefined }}
 >
-  {
-    sources && sources.length > 0
-      ? sources.map((s) => <source src={s.src} type={s.type} />)
-      : src && <source src={src} />
-  }
+  {sources && sources.length > 0
+    ? sources.map((s) => <source src={s.src} type={s.type} />)
+    : src && <source src={src} />}
 </video>
 
 <script>
