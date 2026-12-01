@@ -1,4 +1,6 @@
-# typescript
+---
+title: TypeScript
+---
 
 ## learn
 

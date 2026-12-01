@@ -1,9 +1,8 @@
 ---
+title: Blender
 tags:
   - gamedev
 ---
-
-# Blender
 
 ## Courses
 

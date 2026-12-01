@@ -1,9 +1,8 @@
 ---
+title: Keyboard layouts
 tags:
   - keyboard
 ---
-
-# keyboard layouts
 
 ## Keyboards
 

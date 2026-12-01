@@ -39,7 +39,7 @@ const dlog = defineCollection({
 const notes = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/data/notes" }),
   schema: z.object({
-    title: z.string().optional(),
+    title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date().optional(),
     tags: z.array(z.string()).optional(),

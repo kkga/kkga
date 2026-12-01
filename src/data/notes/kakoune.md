@@ -1,10 +1,9 @@
 ---
+title: Kakoune
 date: 2021-08-17
 tags:
   - kakoune
 ---
-
-# Kakoune
 
 ## My plugins
 

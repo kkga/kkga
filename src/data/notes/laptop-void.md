@@ -6,7 +6,7 @@ tags:
   - linux
 ---
 
-![Sway running on Void Linux](/img/notes/laptop-sway-void.png)
+![Sway running on Void Linux](../img/notes/laptop-sway-void.png)
 
 ### Hardware
 

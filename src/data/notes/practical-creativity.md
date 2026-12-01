@@ -1,9 +1,8 @@
 ---
+title: Practical Creativity
 tags:
   - gamedev
 ---
-
-# Practical Creativity
 
 Notes on talk by Raph Koster at GDC 14:
 [Practical Creativity](https://www.youtube.com/watch?v=zyVTxGpEO30)

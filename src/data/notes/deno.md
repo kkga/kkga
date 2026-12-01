@@ -1,9 +1,8 @@
 ---
+title: Deno
 tags:
   - programming
 ---
-
-# deno
 
 ## Resources
 

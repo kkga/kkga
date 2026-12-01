@@ -16,7 +16,7 @@ const notes = await getCollection("notes").then((notes) =>
 <PageLayout title="Notes" description="Random notes.">
   <ul class="col-content list-none space-y-2.5">
     {notes.map(({ id, data }) => <li>
-      <a href={`/notes/${id}`}>{data.title || id}</a>
+      <a href={`/notes/${id}`}>{data.title}</a>
       {data.description && (
         <>
           <span class="text-secondary">

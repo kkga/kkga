@@ -4,7 +4,6 @@ description: Notes from Functional JavaScript First Steps lections
 date: 2021-04-22
 tags:
   - javascript
-toc: true
 ---
 
 #### Resources

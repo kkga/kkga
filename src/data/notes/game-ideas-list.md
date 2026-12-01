@@ -1,4 +1,5 @@
 ---
+title: Game ideas
 tags:
   - gamedev
 ---

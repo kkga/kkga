@@ -1,4 +1,5 @@
 ---
+import { execFileSync } from "node:child_process";
 import PageLayout from "@/layouts/PageLayout.astro";
 import siteData from "../data/site.json";
 import { getCollection } from "astro:content";
@@ -7,19 +8,36 @@ import Card from "@/components/Card.astro";
 const TRAILING_DOT_REGEX = /\.$/;
 const removeTrailingDot = (str: string) => str.replace(TRAILING_DOT_REGEX, "");
 
-const work = await getCollection("work").then((work) =>
-  work.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
-);
+function getLastUpdated() {
+  try {
+    const date = execFileSync("git", ["log", "-1", "--format=%cs"], {
+      encoding: "utf8",
+    }).trim();
 
-const projects = await getCollection("projects").then((projects) =>
-  projects.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
-);
+    if (date) return date;
+  } catch {
+    // Fall back to the build date below.
+  }
+
+  console.warn("[last-updated] Could not read git history; using build date");
+  return new Date().toISOString().slice(0, 10);
+}
+
+const [work, projects] = await Promise.all([
+  getCollection("work"),
+  getCollection("projects"),
+]);
+
+work.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+projects.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const updatedDate = getLastUpdated();
 ---
 
 <PageLayout
   title={siteData.title}
   description={siteData.description}
-  dateUpdated="2026-11-29"
+  dateUpdated={updatedDate}
 >
   <h2>Work</h2>
 

@@ -1,4 +1,6 @@
-# elixir
+---
+title: Elixir
+---
 
 ## learning resources
 

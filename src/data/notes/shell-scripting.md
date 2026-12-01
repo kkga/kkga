@@ -1,4 +1,6 @@
-# shell-scripting
+---
+title: Shell scripting
+---
 
 ### links
 
