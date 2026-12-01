@@ -32,7 +32,9 @@ for (const video of videos) {
 
 const outputPath = "src/data/video-metadata.json";
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, JSON.stringify(metadata, null, 2));
+fs.writeFileSync(outputPath, JSON.stringify(metadata, null, 2) + "\n");
 
-console.log(`\n✨ Generated metadata for ${Object.keys(metadata).length} videos`);
+console.log(
+  `\n✨ Generated metadata for ${Object.keys(metadata).length} videos`,
+);
 console.log(`📝 Saved to ${outputPath}`);

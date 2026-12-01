@@ -1,10 +1,6 @@
 ---
 interface Props {
   src?: string | { src: string; width: number; height: number };
-  sources?: Array<{
-    src: string;
-    type?: string; // e.g., "video/webm", "video/mp4"
-  }>;
   poster?: string;
   autoplay?: boolean;
   controls?: boolean;
@@ -19,7 +15,6 @@ interface Props {
 
 const {
   src: rawSrc,
-  sources = [],
   poster,
   className,
   autoplay = true,
@@ -55,17 +50,15 @@ if (typeof rawSrc === "object" && rawSrc !== null) {
   width={width}
   height={height}
   aria-label={alt}
-  data-autoplay={autoplay}
+  data-autoplay={autoplay ? "true" : undefined}
   class={`w-full bg-panel ${className || ""}`}
   style={{ aspectRatio: width && height ? `${width} / ${height}` : undefined }}
 >
-  {sources && sources.length > 0
-    ? sources.map((s) => <source src={s.src} type={s.type} />)
-    : src && <source src={src} />}
+  {src && <source src={src} />}
 </video>
 
 <script>
-  const videos = document.querySelectorAll("video[data-autoplay]");
+  const videos = document.querySelectorAll('video[data-autoplay="true"]');
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

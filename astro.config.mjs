@@ -20,6 +20,8 @@ function videoMetadata() {
     console.warn("[video-metadata] Could not load video-metadata.json");
   }
 
+  const warned = new Set();
+
   return {
     name: "video-metadata",
     enforce: "post", // Run after Vite's default asset handling
@@ -30,23 +32,39 @@ function videoMetadata() {
     transform(code, id) {
       if (!id.endsWith(".mp4")) return;
 
-      const match = code.match(/export default "(.+)"/);
-      if (!match) return;
+      // Vite emits a quoted URL in dev, but an asset reference expression
+      // (import.meta.ROLLDOWN_FILE_URL_*) in production builds.
+      const match = code.match(/export default\s+(.+?);?\s*$/);
+      if (!match) {
+        if (!warned.has(id)) {
+          warned.add(id);
+          console.warn(`[video-metadata] Could not parse asset module: ${id}`);
+        }
+        return;
+      }
 
-      const src = match[1];
+      const src = match[1].trim();
 
       // Find metadata by checking if any key ends with the same relative path
       const metaEntry = Object.entries(metadata).find(([key]) =>
         id.endsWith(key),
       );
 
-      if (metaEntry) {
-        const [, dims] = metaEntry;
-        return {
-          code: `export default { src: "${src}", width: ${dims.width}, height: ${dims.height} };`,
-          map: null,
-        };
+      if (!metaEntry) {
+        if (!warned.has(id)) {
+          warned.add(id);
+          console.warn(
+            `[video-metadata] No dimensions for ${id}; run pnpm video-metadata`,
+          );
+        }
+        return;
       }
+
+      const [, dims] = metaEntry;
+      return {
+        code: `export default { src: ${src}, width: ${dims.width}, height: ${dims.height} };`,
+        map: null,
+      };
     },
   };
 }
